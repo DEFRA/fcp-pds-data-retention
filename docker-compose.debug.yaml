@@ -1,3 +1,0 @@
-services:
-  fcp-pds-data-retention:
-    command: npm run start:debug

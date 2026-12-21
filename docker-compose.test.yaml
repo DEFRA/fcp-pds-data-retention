@@ -19,7 +19,7 @@ services:
       - ./jest.config.js:/home/node/jest.config.js
       - ./package.json:/home/node/package.json
     environment:
-      NODE_OPTIONS: "$NODE_OPTIONS --experimental-vm-modules"
+      NODE_OPTIONS: "--experimental-vm-modules"
       PROCESSING_ACTIVE: true
       AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING};BlobEndpoint=http://fcp-pds-data-retention-azurite:10000/devstoreaccount1;
       MESSAGE_QUEUE_HOST: servicebus-emulator
@@ -51,7 +51,7 @@ services:
     volumes:
       - "./BusConfig.json:/ServiceBus_Emulator/ConfigFiles/Config.json"
     ports:
-      - "5672:5672"
+      - "127.0.0.1:5672:5672"
     environment:
       SQL_SERVER: sqledge
       MSSQL_SA_PASSWORD: "DummyStrongPa$$w0rd" # Password should be same as what is set for SQL Edge
