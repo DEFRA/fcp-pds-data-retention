@@ -7,12 +7,11 @@ services:
       target: development
     image: fcp-pds-data-retention-development
     ports:
-      - "3076:3076"
-      - "9245:9229"
+      - "127.0.0.1:3076:3076"
     container_name: fcp-pds-data-retention-development
     volumes:
       - ./app:/home/node/app
-      - ./package.json:/home/node/package.json
+      - ./package.json:/home/node/package.json:ro
     depends_on:
       - fcp-pds-data-retention-azurite
 
@@ -20,11 +19,11 @@ services:
     volumes:
       - azurite_data:/data
     ports:
-      - "10008:10000"
+      - "127.0.0.1:10008:10000"
 
   fcp-pds-data-retention-postgres:
     ports:
-      - "5462:5432"
+      - "127.0.0.1:5462:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

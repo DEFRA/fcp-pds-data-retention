@@ -5,12 +5,15 @@ services:
       target: production
     image: fcp-pds-data-retention
     ports:
-      - "3076:3076"
-      - "9274:9229"
+      - "127.0.0.1:3076:3076"
     container_name: fcp-pds-data-retention
     depends_on:
       - fcp-pds-data-retention-postgres
       - fcp-pds-data-retention-azurite
+    cap_drop:
+     - ALL
+    security_opt:
+      - no-new-privileges:true
     environment:
       APPINSIGHTS_CLOUDROLE: fcp-pds-data-retention-local
       APPINSIGHTS_CONNECTIONSTRING: ${APPINSIGHTS_CONNECTIONSTRING}
@@ -24,7 +27,7 @@ services:
       MESSAGE_QUEUE_HOST: ${MESSAGE_QUEUE_HOST}
       MESSAGE_QUEUE_USER: ${MESSAGE_QUEUE_USER}
       MESSAGE_QUEUE_PASSWORD: ${MESSAGE_QUEUE_PASSWORD}
-      ALERT_TOPIC_ADDRESS: ${ALERT_TOPIC_ADDRESS:-ffc-doc-alerting}${MESSAGE_QUEUE_SUFFIX}
+      ALERT_TOPIC_ADDRESS: ${ALERT_TOPIC_ADDRESS:-ffc-pay-alert}${MESSAGE_QUEUE_SUFFIX}
       RETENTION_TOPIC_ADDRESS: ${RETENTION_TOPIC_ADDRESS:-fcp-pds-data-retention}${MESSAGE_QUEUE_SUFFIX}
       POSTGRES_DB: fcp_pds_data_retention
       POSTGRES_HOST: ${POSTGRES_HOST:-fcp-pds-data-retention-postgres}
@@ -38,7 +41,9 @@ services:
       - pds
 
   fcp-pds-data-retention-postgres:
-    image: postgres:11.4-alpine
+    image: postgres:16.5-alpine
+    security_opt:
+      - no-new-privileges:true
     environment:
       POSTGRES_DB: fcp_pds_data_retention
       POSTGRES_PASSWORD: ppp
@@ -50,6 +55,8 @@ services:
   fcp-pds-data-retention-azurite:
     image: mcr.microsoft.com/azure-storage/azurite:3.35.0
     command: "azurite-blob --loose --blobHost 0.0.0.0 --skipApiVersionCheck"
+    security_opt:
+      - no-new-privileges:true
     labels:
       com.docker.compose.pds.role: fcp-pds-data-retention-azurite
     networks:
